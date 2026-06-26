@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modulo 2 — Derivate</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" id="MathJax-script"></script>
+<style>
+:root{
+  --bg:#0b0e14;
+  --bg-panel:#11151f;
+  --bg-card:#161b28;
+  --border:#232a3b;
+  --text:#dbe2f0;
+  --text-dim:#8a93a8;
+  --accent:#5ec8f8;
+  --accent2:#f0a868;
+  --accent3:#9d7cf0;
+  --accent4:#6fd89a;
+  --danger:#f07171;
+  --warn:#f0c868;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Georgia','Cambria',serif;
+  line-height:1.65;
+}
+.shell{display:flex; min-height:100vh;}
+nav#toc{
+  width:280px;
+  flex-shrink:0;
+  background:var(--bg-panel);
+  border-right:1px solid var(--border);
+  padding:24px 16px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+nav#toc h2{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.75rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  margin:0 0 16px 4px;
+}
+nav#toc a{
+  display:block;
+  color:var(--text-dim);
+  text-decoration:none;
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.85rem;
+  padding:6px 10px;
+  border-radius:6px;
+  margin-bottom:2px;
+  transition:background 0.15s, color 0.15s;
+}
+nav#toc a:hover{ background:var(--bg-card); color:var(--text); }
+nav#toc a.sub{ padding-left:22px; font-size:0.78rem; }
+nav#toc .grp-title{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.7rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--accent);
+  margin:18px 0 6px 10px;
+}
+main{
+  flex:1;
+  max-width:880px;
+  margin:0 auto;
+  padding:48px 40px 120px;
+}
+header.hero{
+  margin-bottom:48px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:24px;
+}
+header.hero h1{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:2.1rem;
+  margin:0 0 8px;
+  color:#fff;
+  letter-spacing:-0.01em;
+}
+header.hero p{ color:var(--text-dim); font-family:'Helvetica Neue',Arial,sans-serif; font-size:0.95rem; margin:0;}
+section.block{ margin-bottom:54px; }
+h2.sect-title{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:1.5rem;
+  color:#fff;
+  border-left:4px solid var(--accent);
+  padding-left:14px;
+  margin:0 0 22px;
+}
+h3.sub-title{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:1.15rem;
+  color:var(--accent2);
+  margin:32px 0 12px;
+}
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px 24px;
+  margin-bottom:18px;
+}
+.def{ border-left:4px solid var(--accent3); }
+.def .tag{ color:var(--accent3); }
+.thm{ border-left:4px solid var(--accent); }
+.thm .tag{ color:var(--accent); }
+.proof{ border-left:4px solid var(--accent4); background:#121826; }
+.proof .tag{ color:var(--accent4); }
+.note{ border-left:4px solid var(--warn); background:#1a1812; }
+.note .tag{ color:var(--warn); }
+.tag{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.7rem;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  display:block;
+  margin-bottom:8px;
+  font-weight:bold;
+}
+.card h4{ font-family:'Helvetica Neue',Arial,sans-serif; margin:0 0 10px; color:#fff; font-size:1.05rem; }
+.card p{ margin:0 0 12px; }
+.card p:last-child{ margin-bottom:0; }
+.formula-box{
+  background:#0d111a;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px 18px;
+  margin:14px 0;
+  overflow-x:auto;
+}
+.case-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+  gap:12px;
+  margin:16px 0;
+}
+.case{
+  background:#0d111a;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 16px;
+}
+.case .case-label{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.75rem;
+  color:var(--accent2);
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  margin-bottom:6px;
+  display:block;
+}
+.why-box{
+  margin-top:14px;
+  padding:12px 16px;
+  background:#160f18;
+  border:1px solid #3a2440;
+  border-radius:8px;
+}
+.why-box .why-label{
+  color:#d89adf;
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  display:block;
+  margin-bottom:6px;
+}
+.timeline{
+  position:relative;
+  margin:24px 0;
+  padding-left:28px;
+  border-left:2px solid var(--border);
+}
+.tl-step{ position:relative; margin-bottom:22px; }
+.tl-step::before{
+  content:'';
+  position:absolute;
+  left:-34px;
+  top:4px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--accent4);
+  border:2px solid var(--bg);
+}
+.tl-step .step-num{
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.75rem;
+  color:var(--accent4);
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+details.accordion{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+details.accordion summary{
+  padding:16px 20px;
+  cursor:pointer;
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  color:#fff;
+  font-weight:bold;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+details.accordion summary::-webkit-details-marker{ display:none; }
+details.accordion summary::after{
+  content:'+';
+  font-size:1.3rem;
+  color:var(--accent);
+  transition:transform 0.2s;
+}
+details.accordion[open] summary::after{ transform:rotate(45deg); }
+details.accordion .accordion-body{ padding:0 20px 20px; }
+.pill{
+  display:inline-block;
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.7rem;
+  padding:3px 10px;
+  border-radius:20px;
+  background:#1c2233;
+  color:var(--accent);
+  margin-right:6px;
+  margin-bottom:4px;
+}
+table.maps{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0;
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:0.88rem;
+}
+table.maps th, table.maps td{ border:1px solid var(--border); padding:8px 12px; text-align:left; }
+table.maps th{ background:#0d111a; color:var(--accent); }
+.divider{ height:1px; background:var(--border); margin:50px 0; }
+::selection{ background:#234; }
+@media (max-width:880px){
+  nav#toc{ display:none; }
+  main{ padding:32px 20px 100px; }
+}
+.geom{
+  background:#0d111a;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:16px;
+  margin:14px 0;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav id="toc">
+<h2>Modulo 2 / 3</h2>
+<a href="#intro">Introduzione</a>
+<div class="grp-title">Definizioni</div>
+<a class="sub" href="#d-rapporto">Rapporto incrementale, derivata</a>
+<a class="sub" href="#d-tangente">Retta tangente</a>
+<a class="sub" href="#d-nonderiv">Punti di non derivabilità</a>
+<a class="sub" href="#d-estremi">Massimi, minimi, flessi</a>
+<a class="sub" href="#d-concavita">Concavità</a>
+<div class="grp-title">Teoremi</div>
+<a class="sub" href="#t-derivcont">Derivabilità ⇒ continuità</a>
+<a class="sub" href="#t-algebra">Algebra delle derivate</a>
+<a class="sub" href="#t-fermat">Fermat</a>
+<a class="sub" href="#t-rolle">Rolle</a>
+<a class="sub" href="#t-lagrange">Lagrange</a>
+<a class="sub" href="#t-hopital">De l'Hôpital</a>
+<a class="sub" href="#t-monotonia">Segno derivata ↔ monotonia</a>
+<a class="sub" href="#t-concavita2">Concavità e derivata seconda</a>
+<div class="grp-title">Dimostrazioni</div>
+<a class="sub" href="#p-derivate">Derivate fondamentali</a>
+<a class="sub" href="#p-fermat">Teorema di Fermat</a>
+<a class="sub" href="#p-rolle">Teorema di Rolle</a>
+</nav>
+
+<main>
+
+<header class="hero" id="intro">
+<h1>Derivate</h1>
+<p>Modulo 2 di 3 — definizioni, teoremi e dimostrazioni canoniche per la maturità</p>
+</header>
+
+<section class="block">
+<h2 class="sect-title">Definizioni di base</h2>
+
+<h3 class="sub-title" id="d-rapporto">Rapporto incrementale e derivata in un punto</h3>
+
+<div class="card def">
+<span class="tag">Definizione</span>
+<h4>Rapporto incrementale</h4>
+<p>Data \(f\) definita in un intorno di \(x_0\), e \(h\neq 0\) (con \(x_0+h\) nel dominio), il <strong>rapporto incrementale</strong> di \(f\) relativo a \(x_0\) e all'incremento \(h\) è:</p>
+<div class="formula-box">\[ \frac{\Delta f}{\Delta x} = \frac{f(x_0+h)-f(x_0)}{h} \]</div>
+<p>Geometricamente è il coefficiente angolare (la pendenza) della retta secante che passa per i punti \((x_0, f(x_0))\) e \((x_0+h, f(x_0+h))\) del grafico di \(f\).</p>
+</div>
+
+<div class="card def">
+<span class="tag">Definizione</span>
+<h4>Derivata in un punto</h4>
+<p>\(f\) è <strong>derivabile</strong> in \(x_0\) se esiste finito il limite del rapporto incrementale per \(h\to 0\):</p>
+<div class="formula-box">\[ f'(x_0) = \lim_{h\to 0} \frac{f(x_0+h)-f(x_0)}{h} \]</div>
+<p>Tale limite, se esiste finito, si chiama <strong>derivata</strong> di \(f\) in \(x_0\). Si definiscono anche la derivata destra e sinistra, restringendo il limite a \(h\to 0^+\) e \(h\to 0^-\): \(f\) è derivabile in \(x_0\) se e solo se le derivate laterali esistono finite e coincidono.</p>
+</div>
+
+<h3 class="sub-title" id="d-tangente">Retta tangente</h3>
+
+<div class="card def">
+<span class="tag">Definizione</span>
+<h4>Retta tangente al grafico</h4>
+<p>Se \(f\) è derivabile in \(x_0\), la <strong>retta tangente</strong> al grafico di \(f\) nel punto \((x_0,f(x_0))\) è la retta che ha per coefficiente angolare \(f'(x_0)\):</p>
+<div class="formula-box">\[ y = f(x_0) + f'(x_0)(x-x_0) \]</div>
+<div class="why-box">
+<span class="why-label">Perché è il limite delle secanti</span>
+<p>La retta secante per \((x_0,f(x_0))\) e \((x_0+h,f(x_0+h))\) ha pendenza pari al rapporto incrementale. Quando \(h\to 0\), il secondo punto "scorre" verso il primo lungo il grafico, e se il limite delle pendenze esiste, la secante si stabilizza in un'unica posizione limite: la tangente. È esattamente per questo che la derivabilità in un punto richiede che tale processo limite converga a un valore finito ben definito, indipendentemente da come \(h\to 0\).</p>
+</div>
+</div>
+
+<h3 class="sub-title" id="d-nonderiv">Punti di non derivabilità</h3>
+
+<div class="card def">
+<span class="tag">Definizione</span>
+<h4>Cuspidi, flessi a tangente verticale, punti angolosi</h4>
+<div class="case-grid">
+<div class="case">
+<span class="case-label">Punto angoloso</span>
+Le derivate laterali \(f'_+(x_0)\) e \(f'_-(x_0)\) esistono finite ma sono diverse. Es. \(f(x)=|x|\) in \(x_0=0\): \(f'_-(0)=-1\), \(f'_+(0)=1\).
+</div>
+<div class="case">
+<span class="case-label">Cuspide</span>
+Le derivate laterali sono entrambe infinite ma di segno opposto. Es. \(f(x)=\sqrt{|x|}\) in \(x_0=0\): \(f'_-(0)=-\infty\), \(f'_+(0)=+\infty\).
+</div>
+<div class="case">
+<span class="case-label">Flesso a tangente verticale</span>
+Le derivate laterali sono entrambe infinite e dello <em>stesso</em> segno. Es. \(f(x)=\sqrt[3]{x}\) in \(x_0=0\): \(f'_-(0)=f'_+(0)=+\infty\).
+</div>
+</div>
+<div class="why-box">
+<span class="why-label">Perché si distinguono per segno e finitezza</span>
+<p>Il segno delle derivate laterali infinite determina se il grafico "punta" nella stessa direzione verticale (flesso a tangente verticale, il grafico attraversa in modo continuo la tangente verticale) o in direzioni opposte (cuspide, il grafico forma una punta). La finitezza separa invece il caso "punta ma con pendenze diverse e finite" (angoloso) dai casi con tangente verticale.</p>
+</div>
+</div>
+
+<h3 class="sub-title" id="d-estremi">Massimo relativo, minimo relativo, flesso</h3>
+
+<div class="card def">
+<span class="tag">Definizione</span>
+<h4>Massimo e minimo relativo</h4>
+<p>\(x_0\) è punto di <strong>massimo relativo</strong> per \(f\) se esiste un intorno \(I\) di \(x_0\) tale che \(f(x)\le f(x_0)\) per ogni \(x\in I\cap D\). Analogamente, \(x_0\) è di <strong>minimo relativo</strong> se \(f(x)\ge f(x_0)\) in un intorno.</p>
+<p>Si parla di massimo/minimo <em>assoluto</em> se la disuguaglianza vale su tutto il dominio, non solo localmente.</p>
+</div>
+
+<div class="card def">
+<span class="tag">Definizione</span>
+<h4>Punto di flesso</h4>
+<p>\(x_0\) è un <strong>punto di flesso</strong> se \(f\) cambia concavità nell'attraversare \(x_0\) (da concava a convessa o viceversa). Se \(f\) è derivabile in \(x_0\), nel punto di flesso la retta tangente "attraversa" il grafico.</p>
+</div>
+
+<h3 class="sub-title" id="d-concavita">Concavità</h3>
+
+<div class="card def">
+<span class="tag">Definizione</span>
+<h4>Concavità di una funzione</h4>
+<p>\(f\) è <strong>convessa</strong> (concava verso l'alto) su un intervallo se, per ogni coppia di punti del grafico, il segmento che li congiunge sta sopra (o coincide con) il grafico stesso. È <strong>concava</strong> (verso il basso) se il segmento sta sotto. Equivalentemente, in termini di tangenti: \(f\) è convessa se il grafico sta sempre sopra ogni sua retta tangente.</p>
+</div>
+
+</section>
+
+<div class="divider"></div>
+
+<section class="block">
+<h2 class="sect-title">Teoremi sulle derivate</h2>
+
+<div class="card thm" id="t-derivcont">
+<span class="tag">Teorema</span>
+<h4>Derivabilità implica continuità</h4>
+<p>Se \(f\) è derivabile in \(x_0\), allora \(f\) è continua in \(x_0\).</p>
+<p><strong>Dimostrazione (diretta).</strong> Per \(h\neq 0\) scriviamo:</p>
+<div class="formula-box">\[ f(x_0+h)-f(x_0) = \frac{f(x_0+h)-f(x_0)}{h}\cdot h \]</div>
+<p>Passando al limite per \(h\to 0\), il primo fattore tende a \(f'(x_0)\) (finito, per ipotesi) e il secondo fattore tende a \(0\). Per il teorema del limite di un prodotto, il prodotto tende a \(f'(x_0)\cdot 0 = 0\). Dunque \(\lim_{h\to 0}[f(x_0+h)-f(x_0)]=0\), cioè \(\lim_{h\to 0}f(x_0+h)=f(x_0)\), che è la continuità in \(x_0\). \(\blacksquare\)</p>
+<div class="why-box">
+<span class="why-label">Perché il viceversa è falso</span>
+<p>\(f(x)=|x|\) è continua in \(0\) ma non derivabile (punto angoloso): la continuità garantisce solo che non ci siano salti, non che il grafico abbia una "direzione" ben definita. Il fatto che la derivata richieda l'esistenza finita di un <em>limite di rapporti</em> è un'esigenza più forte del semplice limite della funzione.</p>
+</div>
+</div>
+
+<div class="card thm" id="t-algebra">
+<span class="tag">Teorema</span>
+<h4>Algebra delle derivate</h4>
+<p>Se \(f,g\) sono derivabili in \(x_0\):</p>
+<table class="maps">
+<tr><th>Regola</th><th>Formula</th></tr>
+<tr><td>Somma</td><td>\((f+g)'(x_0) = f'(x_0)+g'(x_0)\)</td></tr>
+<tr><td>Prodotto</td><td>\((f\cdot g)'(x_0) = f'(x_0)g(x_0)+f(x_0)g'(x_0)\)</td></tr>
+<tr><td>Reciproco (\(f(x_0)\neq0\))</td><td>\(\left(\dfrac{1}{f}\right)'(x_0) = -\dfrac{f'(x_0)}{[f(x_0)]^2}\)</td></tr>
+<tr><td>Quoziente (\(g(x_0)\neq0\))</td><td>\(\left(\dfrac{f}{g}\right)'(x_0) = \dfrac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{[g(x_0)]^2}\)</td></tr>
+<tr><td>Composta (catena)</td><td>\((g\circ f)'(x_0) = g'(f(x_0))\cdot f'(x_0)\)</td></tr>
+</table>
+<p><strong>Schema dimostrativo (prodotto):</strong> si scrive il rapporto incrementale di \(fg\) e si "spezza" sommando e sottraendo \(f(x_0)g(x_0+h)\):</p>
+<div class="formula-box">
+\[
+\frac{f(x_0+h)g(x_0+h)-f(x_0)g(x_0)}{h} = \frac{[f(x_0+h)-f(x_0)]g(x_0+h) + f(x_0)[g(x_0+h)-g(x_0)]}{h}
+\]
+</div>
+<p>Passando al limite per \(h\to0\): il primo addendo tende a \(f'(x_0)g(x_0)\) (usando anche la continuità di \(g\), che è derivabile), il secondo a \(f(x_0)g'(x_0)\).</p>
+<p><strong>Schema dimostrativo (reciproco):</strong> si parte da \(\dfrac{1}{f(x_0+h)}-\dfrac{1}{f(x_0)} = \dfrac{f(x_0)-f(x_0+h)}{f(x_0)f(x_0+h)}\), si divide per \(h\) e si passa al limite, usando ancora la continuità di \(f\) nel denominatore. Il quoziente segue scrivendo \(f/g = f\cdot(1/g)\) e applicando la regola del prodotto e quella del reciproco in sequenza.</p>
+<div class="why-box">
+<span class="why-label">Perché serve la continuità nelle dimostrazioni</span>
+<p>Nel passaggio al limite, sostituire \(g(x_0+h)\) con \(g(x_0)\) (o \(f(x_0+h)\) con \(f(x_0)\) nel denominatore del reciproco) è lecito solo perché la funzione è continua in \(x_0\) — e lo è, essendo derivabile. Senza questa garanzia, quei passaggi al limite non sarebbero giustificati.</p>
+</div>
+</div>
+
+<div class="card thm" id="t-fermat">
+<span class="tag">Teorema</span>
+<h4>Teorema di Fermat</h4>
+<p>Se \(f\) è derivabile in \(x_0\), punto interno al dominio, ed \(x_0\) è punto di massimo o minimo <em>relativo</em>, allora \(f'(x_0)=0\). <a href="#p-fermat">Dimostrazione →</a></p>
+</div>
+
+<div class="card thm" id="t-rolle">
+<span class="tag">Teorema</span>
+<h4>Teorema di Rolle</h4>
+<p>Se \(f\) è continua su \([a,b]\), derivabile su \((a,b)\), e \(f(a)=f(b)\), allora esiste almeno un \(c\in(a,b)\) tale che \(f'(c)=0\). <a href="#p-rolle">Dimostrazione →</a></p>
+</div>
+
+<div class="card thm" id="t-lagrange">
+<span class="tag">Teorema</span>
+<h4>Teorema di Lagrange (del valor medio)</h4>
+<p>Se \(f\) è continua su \([a,b]\) e derivabile su \((a,b)\), allora esiste almeno un \(c\in(a,b)\) tale che:</p>
+<div class="formula-box">\[ f'(c) = \frac{f(b)-f(a)}{b-a} \]</div>
+<p><strong>Schema dimostrativo (riduzione a Rolle).</strong> Si costruisce la funzione ausiliaria:</p>
+<div class="formula-box">\[ h(x) = f(x) - \frac{f(b)-f(a)}{b-a}(x-a) \]</div>
+<p>che "sottrae" da \(f\) la retta passante per \((a,f(a))\) e \((b,f(b))\). Si verifica che \(h(a)=f(a)\) e \(h(b)=f(a)\) (calcolo diretto), dunque \(h(a)=h(b)\); inoltre \(h\) eredita continuità e derivabilità da \(f\) (somma di funzioni continue/derivabili). Per il teorema di Rolle applicato a \(h\), esiste \(c\in(a,b)\) con \(h'(c)=0\). Calcolando \(h'(x) = f'(x) - \dfrac{f(b)-f(a)}{b-a}\) e imponendo \(h'(c)=0\) si ottiene la tesi.</p>
+<div class="why-box">
+<span class="why-label">Perché Rolle è il caso particolare di Lagrange con \(f(a)=f(b)\)</span>
+<p>Se nel teorema di Lagrange \(f(a)=f(b)\), il rapporto \(\frac{f(b)-f(a)}{b-a}\) vale zero, e la tesi diventa \(f'(c)=0\): esattamente Rolle. Concettualmente, Lagrange generalizza Rolle inclinando la retta di riferimento da orizzontale a una secante qualsiasi.</p>
+</div>
+</div>
+
+<div class="card thm" id="t-hopital">
+<span class="tag">Teorema</span>
+<h4>Teorema di De l'Hôpital</h4>
+<p>Siano \(f,g\) derivabili in un intorno di \(x_0\) (escluso eventualmente \(x_0\)), con \(g'(x)\neq 0\) in tale intorno. Se \(\lim_{x\to x_0} f(x) = \lim_{x\to x_0} g(x) = 0\) (forma \(0/0\)) oppure entrambi \(\pm\infty\) (forma \(\infty/\infty\)), e se esiste (finito o infinito):</p>
+<div class="formula-box">\[ \lim_{x\to x_0} \frac{f'(x)}{g'(x)} = L \]</div>
+<p>allora esiste anche \(\lim_{x\to x_0} \dfrac{f(x)}{g(x)} = L\).</p>
+<div class="case-grid">
+<div class="case"><span class="case-label">Forme gestite direttamente</span>\(0/0\), \(\infty/\infty\)</div>
+<div class="case"><span class="case-label">Altre forme indeterminate</span>\(0\cdot\infty\), \(\infty-\infty\), \(1^\infty\), \(0^0\), \(\infty^0\) si riconducono a \(0/0\) o \(\infty/\infty\) con manipolazioni algebriche o logaritmiche prima di applicare il teorema</div>
+</div>
+<div class="why-box">
+<span class="why-label">Perché serve verificare sempre la forma indeterminata</span>
+<p>Applicare De l'Hôpital quando il limite non è già nella forma \(0/0\) o \(\infty/\infty\) porta a risultati errati: il teorema sfrutta il fatto che, in quei casi, il comportamento "al primo ordine" (cioè delle derivate) cattura il tasso relativo di crescita di numeratore e denominatore, cosa che non ha senso se uno dei due non tende a zero o infinito.</p>
+</div>
+</div>
+
+<div class="card thm" id="t-monotonia">
+<span class="tag">Teorema</span>
+<h4>Relazione segno della derivata prima ↔ monotonia</h4>
+<p>Sia \(f\) derivabile su un intervallo \(I\). Allora:</p>
+<table class="maps">
+<tr><th>Condizione</th><th>Conclusione</th></tr>
+<tr><td>\(f'(x)\ge 0\) per ogni \(x\in I\)</td><td>\(f\) è crescente (in senso lato) su \(I\)</td></tr>
+<tr><td>\(f'(x)\le 0\) per ogni \(x\in I\)</td><td>\(f\) è decrescente su \(I\)</td></tr>
+<tr><td>\(f'(x)>0\) per ogni \(x\in I\)</td><td>\(f\) è strettamente crescente su \(I\)</td></tr>
+</table>
+<p><strong>Schema dimostrativo.</strong> Siano \(x_1<x_2\) in \(I\). Per Lagrange applicato a \([x_1,x_2]\subseteq I\), esiste \(c\in(x_1,x_2)\) tale che:</p>
+<div class="formula-box">\[ f(x_2)-f(x_1) = f'(c)(x_2-x_1) \]</div>
+<p>Poiché \(x_2-x_1>0\), il segno di \(f(x_2)-f(x_1)\) coincide col segno di \(f'(c)\). Se \(f'\ge 0\) ovunque su \(I\), allora \(f(x_2)\ge f(x_1)\): crescenza.</p>
+<div class="why-box">
+<span class="why-label">Perché serve Lagrange e non basta il segno puntuale</span>
+<p>Conoscere il segno di \(f'\) in un singolo punto non dice nulla sul comportamento globale tra due punti distinti: è il teorema di Lagrange che "trasporta" l'informazione locale (la derivata in un punto intermedio) a un confronto globale tra \(f(x_1)\) e \(f(x_2)\). Senza questo ponte, il segno della derivata resterebbe un'informazione puramente locale.</p>
+</div>
+</div>
+
+<div class="card thm" id="t-concavita2">
+<span class="tag">Teorema</span>
+<h4>Concavità e segno della derivata seconda</h4>
+<p>Sia \(f\) derivabile due volte su un intervallo \(I\). Allora \(f\) è convessa su \(I\) se e solo se \(f''(x)\ge 0\) per ogni \(x\in I\) (concava se \(f''(x)\le 0\)).</p>
+<div class="why-box">
+<span class="why-label">Connessione intuitiva con la monotonia</span>
+<p>Questo teorema è l'applicazione del teorema precedente alla funzione \(f'\) stessa: \(f''\ge 0\) significa che \(f'\) è crescente, cioè la pendenza della tangente aumenta man mano che ci si sposta a destra — esattamente il comportamento geometrico di una funzione convessa, che "si flette verso l'alto".</p>
+</div>
+</div>
+
+</section>
+
+<div class="divider"></div>
+
+<section class="block">
+<h2 class="sect-title">Dimostrazioni richieste</h2>
+
+<div class="card proof" id="p-derivate">
+<span class="tag">Dimostrazione</span>
+<h4>Derivate fondamentali tramite il limite del rapporto incrementale</h4>
+
+<h4 style="margin-top:24px; color:var(--accent4);">Potenza: \(f(x)=x^n\), \(n\in\mathbb{N}\)</h4>
+<div class="timeline">
+<div class="tl-step">
+<span class="step-num">Passo 1</span>
+<p>Scriviamo il rapporto incrementale e usiamo lo sviluppo del binomio di Newton per \((x+h)^n\):</p>
+<div class="formula-box">\[ \frac{(x+h)^n - x^n}{h} = \frac{\left[x^n + nx^{n-1}h + \binom{n}{2}x^{n-2}h^2+\cdots+h^n\right] - x^n}{h} \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 2</span>
+<p>Il termine \(x^n\) si cancella. Tutti i termini restanti hanno almeno un fattore \(h\), quindi possiamo dividere:</p>
+<div class="formula-box">\[ \frac{nx^{n-1}h + \binom{n}{2}x^{n-2}h^2 + \cdots + h^n}{h} = nx^{n-1} + \binom{n}{2}x^{n-2}h + \cdots + h^{n-1} \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Conclusione</span>
+<p>Per \(h\to 0\), ogni termine dopo il primo contiene un fattore \(h\) e tende a zero. Resta:</p>
+<div class="formula-box">\[ \frac{d}{dx}x^n = nx^{n-1} \]</div>
+</div>
+</div>
+
+<h4 style="margin-top:24px; color:var(--accent4);">Esponenziale: \(f(x)=a^x\), \(a>0\)</h4>
+<div class="timeline">
+<div class="tl-step">
+<span class="step-num">Passo 1</span>
+<p>Rapporto incrementale, usando la proprietà \(a^{x+h}=a^x\cdot a^h\):</p>
+<div class="formula-box">\[ \frac{a^{x+h}-a^x}{h} = \frac{a^x(a^h-1)}{h} = a^x \cdot \frac{a^h-1}{h} \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 2 — il limite notevole</span>
+<p>Si usa il limite notevole (dato per noto o dimostrato a parte tramite il cambio di variabile \(t=a^h-1\) e la definizione di logaritmo naturale come inverso dell'esponenziale):</p>
+<div class="formula-box">\[ \lim_{h\to 0} \frac{a^h-1}{h} = \ln a \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Conclusione</span>
+<div class="formula-box">\[ \frac{d}{dx}a^x = a^x \ln a \qquad \text{(in particolare, per } a=e: \;\; \frac{d}{dx}e^x = e^x \text{, poiché } \ln e = 1\text{)} \]</div>
+</div>
+</div>
+
+<h4 style="margin-top:24px; color:var(--accent4);">Logaritmo: \(f(x)=\ln x\), \(x>0\)</h4>
+<div class="timeline">
+<div class="tl-step">
+<span class="step-num">Passo 1</span>
+<p>Rapporto incrementale, usando le proprietà dei logaritmi:</p>
+<div class="formula-box">\[ \frac{\ln(x+h)-\ln x}{h} = \frac{1}{h}\ln\!\left(\frac{x+h}{x}\right) = \frac{1}{h}\ln\!\left(1+\frac{h}{x}\right) \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 2 — cambio di variabile</span>
+<p>Poniamo \(t = h/x\) (con \(t\to 0\) quando \(h\to 0\), essendo \(x\) fissato e \(\neq 0\)). Riscriviamo:</p>
+<div class="formula-box">\[ \frac{1}{h}\ln(1+t) = \frac{1}{xt}\ln(1+t) = \frac{1}{x}\cdot\frac{\ln(1+t)}{t} \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 3 — limite notevole</span>
+<p>Si usa il limite notevole \(\displaystyle\lim_{t\to0}\frac{\ln(1+t)}{t}=1\) (conseguenza diretta della definizione di \(e\) come \(\lim_{t\to0}(1+t)^{1/t}\)):</p>
+</div>
+<div class="tl-step">
+<span class="step-num">Conclusione</span>
+<div class="formula-box">\[ \frac{d}{dx}\ln x = \frac{1}{x}\cdot 1 = \frac{1}{x} \]</div>
+</div>
+</div>
+
+<h4 style="margin-top:24px; color:var(--accent4);">Seno: \(f(x)=\sin x\)</h4>
+<div class="timeline">
+<div class="tl-step">
+<span class="step-num">Passo 1 — formula di prostaferesi</span>
+<p>Si usa la formula \(\sin\alpha - \sin\beta = 2\cos\!\left(\dfrac{\alpha+\beta}{2}\right)\sin\!\left(\dfrac{\alpha-\beta}{2}\right)\) con \(\alpha=x+h\), \(\beta=x\):</p>
+<div class="formula-box">\[ \frac{\sin(x+h)-\sin x}{h} = \frac{2\cos\!\left(x+\frac{h}{2}\right)\sin\!\left(\frac{h}{2}\right)}{h} = \cos\!\left(x+\frac{h}{2}\right)\cdot \frac{\sin(h/2)}{h/2} \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 2 — i due fattori al limite</span>
+<p>Per \(h\to 0\): il primo fattore tende a \(\cos x\) (per continuità del coseno), il secondo fattore tende a \(1\) per il limite notevole \(\lim_{u\to0}\frac{\sin u}{u}=1\) (con \(u=h/2\)), dimostrato nel Modulo 1.</p>
+</div>
+<div class="tl-step">
+<span class="step-num">Conclusione</span>
+<div class="formula-box">\[ \frac{d}{dx}\sin x = \cos x \cdot 1 = \cos x \]</div>
+</div>
+</div>
+<div class="why-box">
+<span class="why-label">Perché ogni dimostrazione si appoggia su un limite notevole diverso</span>
+<p>In tutti e quattro i casi, il "trucco" algebrico (binomio di Newton, proprietà dei logaritmi/esponenziali, prostaferesi) serve a isolare un blocco la cui forma limite è già nota e dimostrata altrove. Questo è il motivo per cui i limiti notevoli (\(\sin x/x\), \(\ln(1+t)/t\), \((a^h-1)/h\)) sono "mattoni" indispensabili: senza di essi il calcolo differenziale delle funzioni trascendenti non potrebbe partire da zero.</p>
+</div>
+</div>
+
+<div class="card proof" id="p-fermat">
+<span class="tag">Dimostrazione</span>
+<h4>Teorema di Fermat</h4>
+<p><strong>Ipotesi:</strong> \(f\) derivabile in \(x_0\), punto interno al dominio; \(x_0\) è punto di massimo relativo (il caso minimo è analogo).</p>
+<p><strong>Tesi:</strong> \(f'(x_0)=0\).</p>
+<div class="timeline">
+<div class="tl-step">
+<span class="step-num">Passo 1 — uso della derivata destra</span>
+<p>Essendo \(x_0\) punto di massimo relativo, esiste un intorno \(I\) di \(x_0\) tale che \(f(x)\le f(x_0)\) per ogni \(x\in I\). Per \(h>0\) sufficientemente piccolo (\(x_0+h\in I\)):</p>
+<div class="formula-box">\[ f(x_0+h)-f(x_0) \le 0 \quad\Rightarrow\quad \frac{f(x_0+h)-f(x_0)}{h} \le 0 \]</div>
+<p>(la divisione per \(h>0\) non cambia il verso della disuguaglianza). Passando al limite per \(h\to0^+\), e usando il teorema di permanenza del segno (in versione "debole", che preserva le disuguaglianze non strette):</p>
+<div class="formula-box">\[ f'_+(x_0) = \lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h} \le 0 \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 2 — uso della derivata sinistra</span>
+<p>Per \(h<0\) sufficientemente piccolo in modulo (\(x_0+h\in I\)):</p>
+<div class="formula-box">\[ f(x_0+h)-f(x_0)\le 0 \quad\Rightarrow\quad \frac{f(x_0+h)-f(x_0)}{h} \ge 0 \]</div>
+<p>(qui dividiamo per \(h<0\), che <em>inverte</em> il verso della disuguaglianza). Passando al limite per \(h\to0^-\):</p>
+<div class="formula-box">\[ f'_-(x_0) = \lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h} \ge 0 \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 3 — uguaglianza delle derivate laterali</span>
+<p>Poiché \(f\) è derivabile in \(x_0\) per ipotesi, le derivate laterali esistono, sono finite, e coincidono entrambe con \(f'(x_0)\):</p>
+<div class="formula-box">\[ f'_+(x_0) = f'_-(x_0) = f'(x_0) \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Conclusione</span>
+<p>Combinando i passi 1–3: \(f'(x_0) \le 0\) e \(f'(x_0)\ge 0\) simultaneamente, quindi necessariamente \(f'(x_0)=0\). \(\blacksquare\)</p>
+</div>
+</div>
+<div class="why-box">
+<span class="why-label">Perché serve che \(x_0\) sia interno (e non un estremo dell'intervallo)</span>
+<p>Se \(x_0\) fosse un estremo del dominio (per esempio \(x_0=a\) in \([a,b]\)), potremmo studiare solo uno dei due lati (solo \(h>0\) per \(x_0=a\)), ottenendo una sola disuguaglianza (\(f'_+(x_0)\le 0\)) senza la controparte necessaria a forzare l'uguaglianza a zero. È proprio l'avere <em>entrambi</em> i lati disponibili — cioè la condizione di punto interno — che genera la doppia disuguaglianza che si chiude solo in \(0\). Questo spiega anche perché agli estremi di un intervallo chiuso il massimo/minimo assoluto (Weierstrass) può verificarsi con derivata diversa da zero.</p>
+</div>
+</div>
+
+<div class="card proof" id="p-rolle">
+<span class="tag">Dimostrazione</span>
+<h4>Teorema di Rolle</h4>
+<p><strong>Ipotesi:</strong> \(f\) continua su \([a,b]\), derivabile su \((a,b)\), \(f(a)=f(b)\).</p>
+<p><strong>Tesi:</strong> esiste \(c\in(a,b)\) con \(f'(c)=0\).</p>
+<div class="timeline">
+<div class="tl-step">
+<span class="step-num">Passo 1 — applicazione di Weierstrass</span>
+<p>Essendo \(f\) continua su \([a,b]\), chiuso e limitato, per il teorema di Weierstrass \(f\) ammette massimo assoluto \(M\) e minimo assoluto \(m\) su \([a,b]\), raggiunti in punti \(x_M, x_m \in [a,b]\).</p>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 2 — distinzione di due casi</span>
+<div class="case-grid">
+<div class="case">
+<span class="case-label">Caso A: \(M=m\)</span>
+\(f\) è costante su \([a,b]\) (massimo e minimo coincidono, quindi \(f\) non oscilla). Allora \(f'(x)=0\) per ogni \(x\in(a,b)\): basta scegliere un qualunque \(c\in(a,b)\).
+</div>
+<div class="case">
+<span class="case-label">Caso B: \(M>m\)</span>
+Poiché \(f(a)=f(b)\), questo valore comune non può essere <em>sia</em> il massimo <em>che</em> il minimo (altrimenti saremmo nel caso A). Quindi almeno uno tra \(M\) e \(m\) viene raggiunto in un punto <strong>interno</strong> \(c\in(a,b)\) (non in \(a\) né in \(b\)).
+</div>
+</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Passo 3 — applicazione di Fermat</span>
+<p>Nel caso B, sia \(c\in(a,b)\) il punto interno in cui \(f\) raggiunge (diciamo) il massimo \(M\) — il ragionamento per il minimo è identico. Allora \(c\) è punto di massimo relativo (a maggior ragione, essendo massimo assoluto) per \(f\); inoltre \(f\) è derivabile in \(c\) perché \(c\in(a,b)\) e \(f\) è derivabile su tutto \((a,b)\) per ipotesi. Sono dunque soddisfatte tutte le ipotesi del teorema di Fermat, da cui:</p>
+<div class="formula-box">\[ f'(c) = 0 \]</div>
+</div>
+<div class="tl-step">
+<span class="step-num">Conclusione</span>
+<p>In entrambi i casi (A e B) abbiamo trovato \(c\in(a,b)\) con \(f'(c)=0\). \(\blacksquare\)</p>
+</div>
+</div>
+<div class="why-box">
+<span class="why-label">Perché ogni ipotesi è indispensabile</span>
+<div class="case-grid">
+<div class="case"><span class="case-label">Senza continuità su \([a,b]\)</span>Weierstrass non si applica: il massimo/minimo potrebbe non esistere, e la dimostrazione non parte.</div>
+<div class="case"><span class="case-label">Senza derivabilità su \((a,b)\)</span>anche se troviamo il punto interno di massimo/minimo, Fermat richiede la derivabilità in quel punto per concludere \(f'(c)=0\); senza di essa il grafico potrebbe avere lì una cuspide o un punto angoloso.</div>
+<div class="case"><span class="case-label">Senza \(f(a)=f(b)\)</span>il passo 2 crolla: potremmo avere \(M\) raggiunto solo in \(a\) e \(m\) solo in \(b\) (o viceversa), entrambi sul bordo, senza alcun punto interno garantito di massimo o minimo.</div>
+</div>
+</div>
+</div>
+
+</section>
+
+<div class="divider"></div>
+
+<details class="accordion">
+<summary>Riepilogo rapido del modulo</summary>
+<div class="accordion-body">
+<p><span class="pill">Definizioni</span> Rapporto incrementale, derivata, retta tangente, punti di non derivabilità (angolosi/cuspidi/flessi a tangente verticale), massimi/minimi relativi, flesso, concavità.</p>
+<p><span class="pill">Teoremi</span> Derivabilità ⇒ continuità, algebra delle derivate, Fermat, Rolle, Lagrange, De l'Hôpital, segno derivata ↔ monotonia, concavità ↔ derivata seconda.</p>
+<p><span class="pill">Dimostrazioni</span> Derivate fondamentali (potenza, esponenziale, logaritmo, seno) via rapporto incrementale; Fermat; Rolle (via Weierstrass + Fermat).</p>
+<p style="color:var(--text-dim); font-size:0.85rem;">Prossimo modulo: integrali — primitiva, integrale indefinito/definito, funzione integrale, teorema fondamentale del calcolo integrale, media integrale, integrali generalizzati.</p>
+</div>
+</details>
+
+</main>
+</div>
+</body>
+</html>
